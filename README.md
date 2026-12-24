@@ -166,6 +166,26 @@ fact grain is one row per posting *per scrape*, not per posting.
 
 > Company- and location-level cuts (`DIM_COMPANIES`, `DIM_LOCATIONS`) are modeled but not yet wired into an analysis — flagged under Future Enhancements.
 
+## Preview staging locally
+
+Use Python 3 to inspect the JSON fields read by [stg_jobs](dbt/models/staging/stg_jobs.sql)
+before setting up AWS or Snowflake. The example reads a shared sample of
+500 US jobs from The [Jobs API](https://thejobsapi.com/), refreshed daily at
+midnight UTC. No account, key or extra packages are needed.
+
+```bash
+python3 examples/preview_staging.py --title engineer
+python3 -m unittest discover -s examples
+```
+
+Omit `--title` to inspect the whole sample. The script prints JSON to stdout
+and reports unique `(job_uid, employer_name)` pairs and skipped rows on stderr.
+It uses the first location and employment type, and keeps only USD pay.
+The test checks the JSON keys against the staging SQL offline.
+
+Keep this preview separate from the JSearch history. The IDs are specific
+to the sample provider, and leaving a rotating sample does not imply closure.
+
 ## Setup
 
 > Fill in with your actual commands/env vars before publishing.
