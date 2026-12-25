@@ -21,3 +21,13 @@ class StagingPreviewTest(unittest.TestCase):
         self.assertIs(row["job_is_remote"], False)
         self.assertIsNone(row["job_min_salary"])
         self.assertEqual(row["job_apply_link"], job["url"])
+
+    def test_weekly_ceiling_has_no_invented_floor(self):
+        job = {"id": 8, "title": "Engineer", "organization": "Example",
+               "country": "US", "url": "https://example.org/8",
+               "salary": {"min": 0, "max": 1500, "period": "WEEK", "currency": "USD"}}
+        result, _ = preview([job], "")
+        row = result["data"][0]
+        self.assertIsNone(row["job_min_salary"])
+        self.assertEqual(row["job_max_salary"], 1500)
+        self.assertEqual(row["job_salary_period"], "WEEK")

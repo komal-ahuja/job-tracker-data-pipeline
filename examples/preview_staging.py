@@ -43,7 +43,7 @@ def staging_job(job):
         "job_city": location.get("city"),
         "job_state": location.get("state"),
         "job_country": job["country"],
-        "job_min_salary": pay.get("min"),
+        "job_min_salary": pay.get("min") or None,
         "job_max_salary": pay.get("max"),
         "job_salary_string": None,
         "job_salary_period": pay.get("period"),
